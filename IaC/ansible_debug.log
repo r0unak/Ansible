@@ -1,0 +1,310 @@
+2026-02-24 19:25:01,635 p=1873 u=azureuser n=ansible INFO| ansible-playbook [core 2.20.3]
+  config file = /home/azureuser/IaC/ansible.cfg
+  configured module search path = ['/home/azureuser/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible
+  ansible collection location = /home/azureuser/.ansible/collections:/usr/share/ansible/collections
+  executable location = /home/azureuser/IaC/.venv/bin/ansible-playbook
+  python version = 3.12.3 (main, Jan 22 2026, 20:57:42) [GCC 13.3.0] (/home/azureuser/IaC/.venv/bin/python3.12)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.3 (with libyaml v0.2.5)
+2026-02-24 19:25:01,635 p=1873 u=azureuser n=ansible INFO| Using /home/azureuser/IaC/ansible.cfg as config file
+2026-02-24 19:25:01,735 p=1873 u=azureuser n=ansible INFO| Unable to parse address from hostname, leaving unchanged: Not a valid network hostname: localhost ansible_connection=local ansible_python_interpreter=/home/azureuser/IaC/.venv/bin/python
+2026-02-24 19:25:01,735 p=1873 u=azureuser n=ansible INFO| Parsed localhost ansible_connection=local ansible_python_interpreter=/home/azureuser/IaC/.venv/bin/python, inventory source with host_list plugin
+2026-02-24 19:25:01,839 p=1873 u=azureuser n=ansible INFO| Skipping callback 'minimal', as we already have a stdout callback.
+2026-02-24 19:25:01,839 p=1873 u=azureuser n=ansible INFO| Skipping callback 'oneline', as we already have a stdout callback.
+2026-02-24 19:25:01,840 p=1873 u=azureuser n=ansible INFO| PLAYBOOK: tmp_nic_test.yml **********************************************************************************************************************************
+2026-02-24 19:25:01,840 p=1873 u=azureuser n=ansible INFO| 1 plays in tmp_nic_test.yml
+2026-02-24 19:25:01,842 p=1873 u=azureuser n=ansible INFO| PLAY [Test NIC only on existing VNet/Subnet] ****************************************************************************************************************
+2026-02-24 19:25:01,853 p=1873 u=azureuser n=ansible INFO| TASK [Ensure NIC on existing subnet (dynamic IP)] ***********************************************************************************************************
+2026-02-24 19:25:01,853 p=1873 u=azureuser n=ansible INFO| task path: /home/azureuser/IaC/tmp_nic_test.yml:17
+2026-02-24 19:25:01,876 p=1873 u=azureuser n=ansible INFO| <127.0.0.1> ESTABLISH LOCAL CONNECTION FOR USER: azureuser
+2026-02-24 19:25:01,876 p=1873 u=azureuser n=ansible INFO| <127.0.0.1> EXEC /bin/sh -c 'echo ~azureuser && sleep 0'
+2026-02-24 19:25:01,880 p=1873 u=azureuser n=ansible INFO| <127.0.0.1> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/azureuser/.ansible/tmp `"&& mkdir "` echo /home/azureuser/.ansible/tmp/ansible-tmp-1771961101.8799152-1877-152000287126282 `" && echo ansible-tmp-1771961101.8799152-1877-152000287126282="` echo /home/azureuser/.ansible/tmp/ansible-tmp-1771961101.8799152-1877-152000287126282 `" ) && sleep 0'
+2026-02-24 19:25:02,073 p=1873 u=azureuser n=ansible INFO| Using module file /home/azureuser/.ansible/collections/ansible_collections/azure/azcollection/plugins/modules/azure_rm_networkinterface.py
+2026-02-24 19:25:02,074 p=1873 u=azureuser n=ansible INFO| <127.0.0.1> PUT /home/azureuser/.ansible/tmp/ansible-local-1873o5my15ik/tmpbj5pm107 TO /home/azureuser/.ansible/tmp/ansible-tmp-1771961101.8799152-1877-152000287126282/AnsiballZ_azure_rm_networkinterface.py
+2026-02-24 19:25:02,075 p=1873 u=azureuser n=ansible INFO| <127.0.0.1> EXEC /bin/sh -c 'chmod u+rwx /home/azureuser/.ansible/tmp/ansible-tmp-1771961101.8799152-1877-152000287126282/ /home/azureuser/.ansible/tmp/ansible-tmp-1771961101.8799152-1877-152000287126282/AnsiballZ_azure_rm_networkinterface.py && sleep 0'
+2026-02-24 19:25:02,080 p=1873 u=azureuser n=ansible INFO| <127.0.0.1> EXEC /bin/sh -c '/home/azureuser/IaC/.venv/bin/python3.12 /home/azureuser/.ansible/tmp/ansible-tmp-1771961101.8799152-1877-152000287126282/AnsiballZ_azure_rm_networkinterface.py && sleep 0'
+2026-02-24 19:25:02,686 p=1873 u=azureuser n=ansible ERROR| [ERROR]: Task failed: Module failed: Failed to import the required Python library (ansible[azure] (azure >= 2.0.0)) on vm-connect's Python /home/azureuser/IaC/.venv/bin/python3.12. Please read the module documentation and install it in the appropriate location. If the required library is installed, but Ansible is using the wrong Python interpreter, please consult the documentation on ansible_python_interpreter
+Origin: /home/azureuser/IaC/tmp_nic_test.yml:17:7
+
+15       environment: prod
+16   tasks:
+17     - name: Ensure NIC on existing subnet (dynamic IP)
+         ^ column 7
+
+
+2026-02-24 19:25:02,686 p=1873 u=azureuser n=ansible INFO| fatal: [localhost]: FAILED! => {
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "ad_user": null,
+            "adfs_authority_url": null,
+            "api_profile": "latest",
+            "append_tags": true,
+            "auth_source": "auto",
+            "cert_validation_mode": null,
+            "client_id": null,
+            "cloud_environment": "AzureCloud",
+            "create_with_security_group": true,
+            "disable_instance_discovery": false,
+            "dns_servers": null,
+            "enable_accelerated_networking": false,
+            "enable_ip_forwarding": false,
+            "ip_configurations": [
+                {
+                    "application_gateway_backend_address_pools": null,
+                    "application_security_groups": null,
+                    "load_balancer_backend_address_pools": null,
+                    "name": "ipconfig1",
+                    "primary": false,
+                    "private_ip_address": null,
+                    "private_ip_address_version": "IPv4",
+                    "private_ip_allocation_method": "Dynamic",
+                    "public_ip_address_name": null,
+                    "public_ip_allocation_method": "Dynamic"
+                }
+            ],
+            "location": "uksouth",
+            "log_mode": null,
+            "log_path": null,
+            "name": "vm1-nic",
+            "open_ports": null,
+            "os_type": "Linux",
+            "password": null,
+            "profile": null,
+            "resource_group": "connect-one",
+            "secret": null,
+            "security_group": null,
+            "state": "present",
+            "subnet": "snet-connect",
+            "subnet_name": "snet-connect",
+            "subscription_id": null,
+            "tags": {
+                "environment": "prod"
+            },
+            "tenant": null,
+            "thumbprint": null,
+            "virtual_network": "prod-vnet",
+            "x509_certificate_path": null
+        }
+    },
+    "msg": "Failed to import the required Python library (ansible[azure] (azure >= 2.0.0)) on vm-connect's Python /home/azureuser/IaC/.venv/bin/python3.12. Please read the module documentation and install it in the appropriate location. If the required library is installed, but Ansible is using the wrong Python interpreter, please consult the documentation on ansible_python_interpreter"
+}
+2026-02-24 19:25:02,688 p=1873 u=azureuser n=ansible INFO| PLAY RECAP **************************************************************************************************************************************************
+2026-02-24 19:25:02,688 p=1873 u=azureuser n=ansible INFO| localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-24 19:39:36,600 p=2006 u=azureuser n=ansible INFO| Starting galaxy collection install process
+2026-02-24 19:39:37,585 p=2006 u=azureuser n=ansible INFO| Process install dependency map
+2026-02-24 19:39:37,586 p=2006 u=azureuser n=ansible INFO| |
+2026-02-24 19:39:37,686 p=2006 u=azureuser n=ansible INFO| /
+2026-02-24 19:39:37,787 p=2006 u=azureuser n=ansible INFO| -
+2026-02-24 19:39:37,887 p=2006 u=azureuser n=ansible INFO| \
+2026-02-24 19:39:37,988 p=2006 u=azureuser n=ansible INFO| |
+2026-02-24 19:39:38,090 p=2006 u=azureuser n=ansible INFO| Starting collection install process
+2026-02-24 19:39:38,091 p=2006 u=azureuser n=ansible INFO| |
+2026-02-24 19:39:38,092 p=2006 u=azureuser n=ansible INFO| Downloading https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/azure-azcollection-3.14.0.tar.gz to /home/azureuser/.ansible/tmp/ansible-local-2006j9m48u16/tmpr0gotrxy/azure-azcollection-3.14.0-hw4p8nt6
+2026-02-24 19:39:38,192 p=2006 u=azureuser n=ansible INFO| /
+2026-02-24 19:39:38,292 p=2006 u=azureuser n=ansible INFO| -
+2026-02-24 19:39:38,393 p=2006 u=azureuser n=ansible INFO| \
+2026-02-24 19:39:38,493 p=2006 u=azureuser n=ansible INFO| |
+2026-02-24 19:39:38,594 p=2006 u=azureuser n=ansible INFO| /
+2026-02-24 19:39:38,694 p=2006 u=azureuser n=ansible INFO| -
+2026-02-24 19:39:38,794 p=2006 u=azureuser n=ansible INFO| \
+2026-02-24 19:39:38,895 p=2006 u=azureuser n=ansible INFO| |
+2026-02-24 19:39:38,995 p=2006 u=azureuser n=ansible INFO| /
+2026-02-24 19:39:39,095 p=2006 u=azureuser n=ansible INFO| -
+2026-02-24 19:39:39,195 p=2006 u=azureuser n=ansible INFO| \
+2026-02-24 19:39:39,296 p=2006 u=azureuser n=ansible INFO| |
+2026-02-24 19:39:39,396 p=2006 u=azureuser n=ansible INFO| Installing 'azure.azcollection:3.14.0' to '/home/azureuser/.ansible/collections/ansible_collections/azure/azcollection'
+2026-02-24 19:39:39,396 p=2006 u=azureuser n=ansible INFO| /
+2026-02-24 19:39:39,496 p=2006 u=azureuser n=ansible INFO| -
+2026-02-24 19:39:39,597 p=2006 u=azureuser n=ansible INFO| azure.azcollection:3.14.0 was installed successfully
+2026-02-24 19:45:29,871 p=2060 u=azureuser n=ansible ERROR| [ERROR]: Unexpected Exception, this is probably a bug: [Errno 32] Broken pipe
+
+Traceback (most recent call last):
+  File "/home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible/cli/__init__.py", line 661, in cli_executor
+    exit_code = cli.run()
+                ^^^^^^^^^
+  File "/home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible/cli/doc.py", line 1045, in run
+    DocCLI.pager(''.join(text))
+  File "/home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible/cli/__init__.py", line 507, in pager
+    display.display(text, screen_only=True)
+  File "/home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible/utils/display.py", line 409, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible/utils/display.py", line 487, in display
+    fileobj.write(msg2)
+  File "/home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible/utils/display.py", line 246, in locking_wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible/cli/__init__.py", line 670, in cli_executor
+    raise AnsibleError("Unexpected Exception, this is probably a bug.") from ex
+ansible.errors.AnsibleError: Unexpected Exception, this is probably a bug: [Errno 32] Broken pipe
+
+
+2026-02-24 19:49:47,878 p=2128 u=azureuser n=ansible INFO| ansible-playbook [core 2.20.3]
+  config file = /home/azureuser/IaC/ansible.cfg
+  configured module search path = ['/home/azureuser/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible
+  ansible collection location = /home/azureuser/.ansible/collections:/usr/share/ansible/collections
+  executable location = /home/azureuser/IaC/.venv/bin/ansible-playbook
+  python version = 3.12.3 (main, Jan 22 2026, 20:57:42) [GCC 13.3.0] (/home/azureuser/IaC/.venv/bin/python3.12)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.3 (with libyaml v0.2.5)
+2026-02-24 19:49:47,878 p=2128 u=azureuser n=ansible INFO| Using /home/azureuser/IaC/ansible.cfg as config file
+2026-02-24 19:49:48,096 p=2128 u=azureuser n=ansible INFO| Skipping callback 'minimal', as we already have a stdout callback.
+2026-02-24 19:49:48,096 p=2128 u=azureuser n=ansible INFO| Skipping callback 'oneline', as we already have a stdout callback.
+2026-02-24 19:49:48,096 p=2128 u=azureuser n=ansible INFO| PLAYBOOK: tmp_nic_test.yml **********************************************************************************************************************************
+2026-02-24 19:49:48,096 p=2128 u=azureuser n=ansible INFO| 1 plays in tmp_nic_test.yml
+2026-02-24 19:49:48,099 p=2128 u=azureuser n=ansible INFO| PLAY [Test NIC only on existing VNet/Subnet] ****************************************************************************************************************
+2026-02-24 19:49:48,110 p=2128 u=azureuser n=ansible INFO| TASK [Ensure NIC on existing subnet (dynamic IP)] ***********************************************************************************************************
+2026-02-24 19:49:48,110 p=2128 u=azureuser n=ansible INFO| task path: /home/azureuser/IaC/tmp_nic_test.yml:17
+2026-02-24 19:50:01,427 p=2128 u=azureuser n=ansible ERROR| [ERROR]: Task failed: Module failed: Error creating or updating network interface vm1-nic - (InvalidResourceReference) Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/networkInterfaces/vm1-nic was not found. Please make sure that the referenced resource exists, and that both resources are in the same region.
+Code: InvalidResourceReference
+Message: Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/networkInterfaces/vm1-nic was not found. Please make sure that the referenced resource exists, and that both resources are in the same region.
+Origin: /home/azureuser/IaC/tmp_nic_test.yml:17:7
+
+15       environment: prod
+16   tasks:
+17     - name: Ensure NIC on existing subnet (dynamic IP)
+         ^ column 7
+
+
+2026-02-24 19:50:01,428 p=2128 u=azureuser n=ansible INFO| fatal: [localhost]: FAILED! => {"changed": false, "msg": "Error creating or updating network interface vm1-nic - (InvalidResourceReference) Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/networkInterfaces/vm1-nic was not found. Please make sure that the referenced resource exists, and that both resources are in the same region.\nCode: InvalidResourceReference\nMessage: Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/networkInterfaces/vm1-nic was not found. Please make sure that the referenced resource exists, and that both resources are in the same region."}
+2026-02-24 19:50:01,429 p=2128 u=azureuser n=ansible INFO| PLAY RECAP **************************************************************************************************************************************************
+2026-02-24 19:50:01,429 p=2128 u=azureuser n=ansible INFO| localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-24 20:02:57,019 p=2415 u=azureuser n=ansible INFO| ansible-playbook [core 2.20.3]
+  config file = /home/azureuser/IaC/ansible.cfg
+  configured module search path = ['/home/azureuser/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible
+  ansible collection location = /home/azureuser/.ansible/collections:/usr/share/ansible/collections
+  executable location = /home/azureuser/IaC/.venv/bin/ansible-playbook
+  python version = 3.12.3 (main, Jan 22 2026, 20:57:42) [GCC 13.3.0] (/home/azureuser/IaC/.venv/bin/python3.12)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.3 (with libyaml v0.2.5)
+2026-02-24 20:02:57,019 p=2415 u=azureuser n=ansible INFO| Using /home/azureuser/IaC/ansible.cfg as config file
+2026-02-24 20:02:57,223 p=2415 u=azureuser n=ansible WARNING| [WARNING]: Found variable using reserved name 'tags'.
+Origin: /home/azureuser/IaC/roles/azure_vm/defaults/main.yml:56:1
+
+54 # --------- Tags ----------
+55 # Base tags applied to all resources
+56 tags:
+   ^ column 1
+
+
+2026-02-24 20:02:57,248 p=2415 u=azureuser n=ansible INFO| Skipping callback 'minimal', as we already have a stdout callback.
+2026-02-24 20:02:57,248 p=2415 u=azureuser n=ansible INFO| Skipping callback 'oneline', as we already have a stdout callback.
+2026-02-24 20:02:57,248 p=2415 u=azureuser n=ansible INFO| PLAYBOOK: vm-prod-linux.yml *********************************************************************************************************************************
+2026-02-24 20:02:57,248 p=2415 u=azureuser n=ansible INFO| 1 plays in envs/prod/playbooks/vm-prod-linux.yml
+2026-02-24 20:03:04,425 p=2415 u=azureuser n=ansible INFO| PLAY [Create prod Linux VM (private NIC; password auth; data disk)] *****************************************************************************************
+2026-02-24 20:03:04,440 p=2415 u=azureuser n=ansible INFO| TASK [azure_vm : Load OS-specific vars] *********************************************************************************************************************
+2026-02-24 20:03:04,440 p=2415 u=azureuser n=ansible INFO| task path: /home/azureuser/IaC/roles/azure_vm/tasks/main.yml:2
+2026-02-24 20:03:04,472 p=2415 u=azureuser n=ansible INFO| ok: [localhost] => {"ansible_facts": {"image": {"offer": "0001-com-ubuntu-server-jammy", "publisher": "Canonical", "sku": "22_04-lts-gen2", "version": "latest"}}, "ansible_included_var_files": ["/home/azureuser/IaC/roles/azure_vm/vars/linux.yml"], "changed": false}
+2026-02-24 20:03:04,477 p=2415 u=azureuser n=ansible INFO| TASK [azure_vm : Validate required variables] ***************************************************************************************************************
+2026-02-24 20:03:04,477 p=2415 u=azureuser n=ansible INFO| task path: /home/azureuser/IaC/roles/azure_vm/tasks/main.yml:6
+2026-02-24 20:03:04,511 p=2415 u=azureuser n=ansible INFO| ok: [localhost] => {"censored": "the output has been hidden due to the fact that 'no_log: true' was specified for this result", "changed": false}
+2026-02-24 20:03:04,516 p=2415 u=azureuser n=ansible INFO| TASK [azure_vm : Show vars before NIC] **********************************************************************************************************************
+2026-02-24 20:03:04,516 p=2415 u=azureuser n=ansible INFO| task path: /home/azureuser/IaC/roles/azure_vm/tasks/main.yml:23
+2026-02-24 20:03:04,550 p=2415 u=azureuser n=ansible INFO| ok: [localhost] => {
+    "msg": {
+        "resource_group": "connect-one",
+        "subnet_name": "snet-connect",
+        "vnet_name": "prod-vnet"
+    }
+}
+2026-02-24 20:03:04,555 p=2415 u=azureuser n=ansible INFO| TASK [azure_vm : Ensure NIC (private only; no public IP)] ***************************************************************************************************
+2026-02-24 20:03:04,555 p=2415 u=azureuser n=ansible INFO| task path: /home/azureuser/IaC/roles/azure_vm/tasks/main.yml:30
+2026-02-24 20:03:04,581 p=2415 u=azureuser n=ansible INFO| included: /home/azureuser/IaC/roles/azure_vm/tasks/nic.yml for localhost
+2026-02-24 20:03:04,585 p=2415 u=azureuser n=ansible INFO| TASK [azure_vm : Create NIC (private only) - dynamic IP] ****************************************************************************************************
+2026-02-24 20:03:04,585 p=2415 u=azureuser n=ansible INFO| task path: /home/azureuser/IaC/roles/azure_vm/tasks/nic.yml:2
+2026-02-24 20:03:15,238 p=2415 u=azureuser n=ansible ERROR| [ERROR]: Task failed: Module failed: Error creating or updating network interface prod-nic-app-01 - (InvalidResourceReference) Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/networkInterfaces/prod-nic-app-01 was not found. Please make sure that the referenced resource exists, and that both resources are in the same region.
+Code: InvalidResourceReference
+Message: Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/networkInterfaces/prod-nic-app-01 was not found. Please make sure that the referenced resource exists, and that both resources are in the same region.
+Origin: /home/azureuser/IaC/roles/azure_vm/tasks/nic.yml:2:3
+
+1 ---
+2 - name: Create NIC (private only) - dynamic IP
+    ^ column 3
+
+
+2026-02-24 20:03:15,238 p=2415 u=azureuser n=ansible INFO| fatal: [localhost]: FAILED! => {"changed": false, "msg": "Error creating or updating network interface prod-nic-app-01 - (InvalidResourceReference) Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/networkInterfaces/prod-nic-app-01 was not found. Please make sure that the referenced resource exists, and that both resources are in the same region.\nCode: InvalidResourceReference\nMessage: Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/connect-one/providers/Microsoft.Network/networkInterfaces/prod-nic-app-01 was not found. Please make sure that the referenced resource exists, and that both resources are in the same region."}
+2026-02-24 20:03:15,240 p=2415 u=azureuser n=ansible INFO| PLAY RECAP **************************************************************************************************************************************************
+2026-02-24 20:03:15,240 p=2415 u=azureuser n=ansible INFO| localhost                  : ok=4    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-24 20:30:13,409 p=2662 u=azureuser n=ansible INFO| ansible-playbook [core 2.20.3]
+  config file = /home/azureuser/IaC/ansible.cfg
+  configured module search path = ['/home/azureuser/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /home/azureuser/IaC/.venv/lib/python3.12/site-packages/ansible
+  ansible collection location = /home/azureuser/.ansible/collections:/usr/share/ansible/collections
+  executable location = /home/azureuser/IaC/.venv/bin/ansible-playbook
+  python version = 3.12.3 (main, Jan 22 2026, 20:57:42) [GCC 13.3.0] (/home/azureuser/IaC/.venv/bin/python3.12)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.3 (with libyaml v0.2.5)
+2026-02-24 20:30:13,409 p=2662 u=azureuser n=ansible INFO| Using /home/azureuser/IaC/ansible.cfg as config file
+2026-02-24 20:30:13,612 p=2662 u=azureuser n=ansible WARNING| [WARNING]: Found variable using reserved name 'tags'.
+Origin: /home/azureuser/IaC/roles/azure_vm/defaults/main.yml:56:1
+
+54 # --------- Tags ----------
+55 # Base tags applied to all resources
+56 tags:
+   ^ column 1
+
+
+2026-02-24 20:30:13,637 p=2662 u=azureuser n=ansible INFO| Skipping callback 'minimal', as we already have a stdout callback.
+2026-02-24 20:30:13,637 p=2662 u=azureuser n=ansible INFO| Skipping callback 'oneline', as we already have a stdout callback.
+2026-02-24 20:30:13,637 p=2662 u=azureuser n=ansible INFO| PLAYBOOK: vm-prod-linux.yml *********************************************************************************************************************************
+2026-02-24 20:30:13,637 p=2662 u=azureuser n=ansible INFO| 1 plays in envs/prod/playbooks/vm-prod-linux.yml
+2026-02-24 20:30:16,113 p=2662 u=azureuser n=ansible ERROR| [ERROR]: User interrupted execution
+
+2026-02-24 20:30:22,474 p=2665 u=azureuser n=ansible WARNING| [WARNING]: Found variable using reserved name 'tags'.
+Origin: /home/azureuser/IaC/roles/azure_vm/defaults/main.yml:56:1
+
+54 # --------- Tags ----------
+55 # Base tags applied to all resources
+56 tags:
+   ^ column 1
+
+
+2026-02-24 20:30:24,178 p=2665 u=azureuser n=ansible ERROR| [ERROR]: User interrupted execution
+
+2026-02-24 20:30:32,814 p=2668 u=azureuser n=ansible WARNING| [WARNING]: Found variable using reserved name 'tags'.
+Origin: /home/azureuser/IaC/roles/azure_vm/defaults/main.yml:56:1
+
+54 # --------- Tags ----------
+55 # Base tags applied to all resources
+56 tags:
+   ^ column 1
+
+
+2026-02-24 20:30:38,522 p=2668 u=azureuser n=ansible INFO| PLAY [Create prod Linux VM (private NIC; password auth; data disk)] *****************************************************************************************
+2026-02-24 20:30:38,537 p=2668 u=azureuser n=ansible INFO| TASK [azure_vm : Load OS-specific vars] *********************************************************************************************************************
+2026-02-24 20:30:38,570 p=2668 u=azureuser n=ansible INFO| ok: [localhost]
+2026-02-24 20:30:38,575 p=2668 u=azureuser n=ansible INFO| TASK [azure_vm : Validate required variables] ***************************************************************************************************************
+2026-02-24 20:30:38,609 p=2668 u=azureuser n=ansible INFO| ok: [localhost]
+2026-02-24 20:30:38,615 p=2668 u=azureuser n=ansible INFO| TASK [azure_vm : Show vars before NIC] **********************************************************************************************************************
+2026-02-24 20:30:38,646 p=2668 u=azureuser n=ansible INFO| ok: [localhost] => {
+    "msg": {
+        "resource_group": "Ansible",
+        "subnet_name": "snet-connect",
+        "vnet_name": "prod-vnet"
+    }
+}
+2026-02-24 20:30:38,651 p=2668 u=azureuser n=ansible INFO| TASK [azure_vm : Ensure NIC (private only; no public IP)] ***************************************************************************************************
+2026-02-24 20:30:38,677 p=2668 u=azureuser n=ansible INFO| included: /home/azureuser/IaC/roles/azure_vm/tasks/nic.yml for localhost
+2026-02-24 20:30:38,681 p=2668 u=azureuser n=ansible INFO| TASK [azure_vm : Create NIC (private only) - dynamic IP] ****************************************************************************************************
+2026-02-24 20:30:48,168 p=2668 u=azureuser n=ansible ERROR| [ERROR]: Task failed: Module failed: Error creating or updating network interface prod-nic-app-01 - (InvalidResourceReference) Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/Ansible/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/Ansible/providers/Microsoft.Network/networkInterfaces/prod-nic-app-01 was not found. Please make sure that the referenced resource exists, and that both resources are in the same region.
+Code: InvalidResourceReference
+Message: Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/Ansible/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/Ansible/providers/Microsoft.Network/networkInterfaces/prod-nic-app-01 was not found. Please make sure that the referenced resource exists, and that both resources are in the same region.
+Origin: /home/azureuser/IaC/roles/azure_vm/tasks/nic.yml:2:3
+
+1 ---
+2 - name: Create NIC (private only) - dynamic IP
+    ^ column 3
+
+
+2026-02-24 20:30:48,169 p=2668 u=azureuser n=ansible INFO| fatal: [localhost]: FAILED! => {"changed": false, "msg": "Error creating or updating network interface prod-nic-app-01 - (InvalidResourceReference) Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/Ansible/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/Ansible/providers/Microsoft.Network/networkInterfaces/prod-nic-app-01 was not found. Please make sure that the referenced resource exists, and that both resources are in the same region.\nCode: InvalidResourceReference\nMessage: Resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/Ansible/providers/Microsoft.Network/virtualNetworks/prod-vnet/subnets/snet-connect referenced by resource /subscriptions/cddf40cb-4cc1-4144-b855-a55070f66106/resourceGroups/Ansible/providers/Microsoft.Network/networkInterfaces/prod-nic-app-01 was not found. Please make sure that the referenced resource exists, and that both resources are in the same region."}
+2026-02-24 20:30:48,170 p=2668 u=azureuser n=ansible INFO| PLAY RECAP **************************************************************************************************************************************************
+2026-02-24 20:30:48,171 p=2668 u=azureuser n=ansible INFO| localhost                  : ok=4    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
